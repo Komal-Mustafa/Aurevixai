@@ -46,7 +46,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
     const body = await req.json();
     const validatedData = blogSchema.parse(body);
     
-    let updateData = { ...validatedData };
+    let updateData: any = { ...validatedData };
     if (validatedData.title) {
       updateData.slug = generateSlug(validatedData.title);
     }

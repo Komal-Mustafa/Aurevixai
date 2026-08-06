@@ -42,9 +42,14 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
     const body = await req.json();
     const validatedData = caseStudySchema.parse(body);
 
+    let updateData: any = { ...validatedData };
+    if (validatedData.title) {
+      updateData.slug = validatedData.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+    }
+
     const caseStudy = await prisma.caseStudy.update({
       where: { id: params.id },
-      data: validatedData,
+      data: updateData,
     });
 
     return NextResponse.json({ success: true, caseStudy });
