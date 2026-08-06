@@ -46,10 +46,10 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
     const body = await req.json();
     const validatedData = blogSchema.parse(body);
     
-    let updateData: any = { ...validatedData };
-    if (validatedData.title) {
-      updateData.slug = generateSlug(validatedData.title);
-    }
+    const updateData = {
+      ...validatedData,
+      ...(validatedData.title ? { slug: generateSlug(validatedData.title) } : {})
+    };
 
     const post = await prisma.blogPost.update({
       where: { id: params.id },
