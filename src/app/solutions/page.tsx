@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { Users, LineChart, Cpu, Globe, Rocket, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { SectionHeading } from '@/components/ui';
 
 export const metadata: Metadata = {
   title: 'Solutions | Aurevix AI',

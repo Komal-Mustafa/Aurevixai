@@ -3,7 +3,7 @@ import { Plus_Jakarta_Sans, Inter } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { Navbar, Footer } from '@/components/layout';
-import { BackToTop } from '@/components/ui/BackToTop';
+import { BackToTop } from '@/components/ui';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],

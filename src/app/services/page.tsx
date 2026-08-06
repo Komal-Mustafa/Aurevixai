@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { SectionHeading } from '@/components/ui';
 
 export const metadata: Metadata = {
   title: 'Services | Aurevix AI',

@@ -4,12 +4,7 @@ import { motion } from 'framer-motion';
 import { Brain, BarChart3, Zap, ArrowRight, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import { HeroBackground } from '@/components/hero';
-import { AnimatedCounter } from '@/components/ui/AnimatedCounter';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Card } from '@/components/ui/Card';
-import { TestimonialSlider } from '@/components/ui/TestimonialSlider';
-import { FAQAccordion } from '@/components/ui/FAQAccordion';
-import { NewsletterForm } from '@/components/ui/NewsletterForm';
+import { AnimatedCounter, SectionHeading, Card, TestimonialSlider, FAQAccordion, NewsletterForm } from '@/components/ui';
 
 export default function Home() {
   const containerVariants = {

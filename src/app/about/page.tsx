@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import { Brain, Lightbulb, Target, Shield } from 'lucide-react';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Card } from '@/components/ui/Card';
+import { SectionHeading, Card } from '@/components/ui';
 import Image from 'next/image';
 
 export const metadata: Metadata = {
