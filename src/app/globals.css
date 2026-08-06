@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --burgundy: #6B1F3A;
+    --burgundy-dark: #3B1020;
+    --cream: #F8F1E7;
+    --gold: #C9A227;
+    --dark-text: #1A1A1A;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-body text-dark-text bg-cream;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    @apply bg-burgundy-900 text-cream;
+  }
+
+  ::selection {
+    background-color: rgba(107, 31, 58, 0.3);
+    color: #1A1A1A;
+  }
+
+  .dark ::selection {
+    background-color: rgba(201, 162, 39, 0.3);
+    color: #F8F1E7;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 dark:bg-burgundy-dark/40 backdrop-blur-lg border border-white/20 dark:border-burgundy/20 rounded-2xl shadow-glass;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-500 ease-out;
+  }
+
+  .glass-card-hover:hover {
+    @apply shadow-card-hover -translate-y-2;
+    border-color: rgba(201, 162, 39, 0.3);
+  }
+
+  .glass-navbar {
+    @apply bg-white/80 dark:bg-burgundy-900/80 backdrop-blur-xl border-b border-white/20 dark:border-burgundy/20;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-burgundy to-burgundy-light;
+  }
+
+  .dark .gradient-text {
+    @apply from-gold to-gold-light;
+  }
+
+  .gold-accent-line {
+    @apply h-1 w-16 bg-gold-gradient rounded-full;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-28;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-burgundy text-white font-heading font-semibold rounded-xl
+    hover:bg-burgundy-light transition-all duration-300 shadow-burgundy hover:shadow-lg hover:-translate-y-0.5
+    focus:outline-none focus:ring-2 focus:ring-burgundy/50 focus:ring-offset-2;
+  }
+
+  .dark .btn-primary {
+    @apply bg-gold text-burgundy-dark hover:bg-gold-light shadow-gold;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-transparent text-burgundy font-heading font-semibold rounded-xl
+    border-2 border-burgundy hover:bg-burgundy hover:text-white transition-all duration-300
+    focus:outline-none focus:ring-2 focus:ring-burgundy/50 focus:ring-offset-2;
+  }
+
+  .dark .btn-secondary {
+    @apply text-cream border-cream hover:bg-cream hover:text-burgundy-dark;
+  }
+
+  .heading-xl {
+    @apply font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight tracking-tight;
+  }
+
+  .heading-lg {
+    @apply font-heading font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight;
+  }
+
+  .heading-md {
+    @apply font-heading font-bold text-2xl sm:text-3xl leading-tight;
+  }
+
+  .heading-sm {
+    @apply font-heading font-semibold text-xl sm:text-2xl leading-snug;
+  }
+
+  .text-body-lg {
+    @apply font-body text-lg sm:text-xl text-dark-text/70 dark:text-cream/70 leading-relaxed;
+  }
+
+  .text-body {
+    @apply font-body text-base text-dark-text/70 dark:text-cream/70 leading-relaxed;
+  }
+
+  .text-label {
+    @apply font-heading text-xs uppercase tracking-[0.2em] font-semibold text-gold;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-cream dark:bg-burgundy-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-burgundy/30 dark:bg-gold/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-burgundy/50 dark:bg-gold/50;
+  }
+
+  /* Page transition */
+  .page-enter {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .animation-delay-800 {
+    animation-delay: 800ms;
+  }
+}
