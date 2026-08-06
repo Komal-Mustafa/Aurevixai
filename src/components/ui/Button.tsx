@@ -69,7 +69,7 @@ export default function Button({
       whileTap={{ scale: disabled || loading ? 1 : 0.98 }}
       className={baseClasses}
       disabled={disabled || loading}
-      {...props}
+      {...(props as any)}
     >
       {content}
     </MotionComponent>
